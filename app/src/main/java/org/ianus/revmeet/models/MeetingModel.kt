@@ -7,6 +7,7 @@ var typeOfLocation : String = "",
 var maxNumberOfParticipants: Int = 1,
 var startsAt: Long = 0L,
 var organizerUserId: Long = 0L,
+var typeOfMeet: String = "" ,
 var participantUserIds: ArrayList<Long> = arrayListOf(),
 var lat : Double = 0.0,
 var lng: Double = 0.0)

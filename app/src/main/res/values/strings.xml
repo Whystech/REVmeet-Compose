@@ -5,4 +5,7 @@
     <string name="text_Description">Description</string>
     <string name="text_descriptionHint">Enter Description</string>
     <string name="app_name">REVmeet</string>
+    <!-- Stationary / driving type of meeting strings -->\
+    <string name="stationary">Static</string>
+    <string name="driving">Driving</string>
 </resources>
