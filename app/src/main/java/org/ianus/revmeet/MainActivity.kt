@@ -215,13 +215,15 @@ fun RadioButtonGroup(
         modifier = Modifier.fillMaxWidth()
 
     ) {
-        Text(
-            text = "Type of Meeting")
+
 
         Column(
             modifier = modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
+
+            Text(
+                text = "Type of Meeting")
 
             radioOptions.forEach { meetTypeText ->
                 Row(verticalAlignment = Alignment.CenterVertically) {
