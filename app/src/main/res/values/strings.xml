@@ -5,7 +5,67 @@
     <string name="text_Description">Description</string>
     <string name="text_descriptionHint">Enter Description</string>
     <string name="app_name">REVmeet</string>
+    <string name="open_add_meeting">Add meeting</string>
+    <string name="open_meeting_list">View meetings</string>
     <!-- Stationary / driving type of meeting strings -->\
     <string name="stationary">Static</string>
     <string name="driving">Driving</string>
+    <!-- Totals -->
+    <string name="totalMeetings">Number of Meetings : </string>
+    <string name="totalMeetingsSoFar">€%d</string>
+    <string name="totalUsers">Number of Registered Users : </string>
+    <string name="totalUsersSoFar">€%d</string>
+    <string name="totalCars">Number of Registered Cars : </string>
+    <string name="totalSoFar">€%d</string>
+    <!-- Create Meeting -->
+    <string name="createMeetingTitle">Create Meeting</string>
+    <string name="createMeetingSubtitle">Add details for your meeting</string>
+    <!-- Location types -->
+    <string-array name="typeOfLocation">
+        <item>Parking lot</item>
+        <item>Cafe</item>
+        <item>Viewpoint</item>
+        <item>Garage</item>
+        <item>Track</item>
+        <item>Street</item>
+        <item>Cul-de-sac</item>
+        <item>Off-road</item>
+        <item>Mechanic</item>
+        <item>House</item>
+        <item>Mountain path</item>
+        <item>Coastline</item>
+        <item>Beach</item>
+        <item>Field</item>
+        <item>Other</item>
+    </string-array>
+
+    <!-- Participants strings -->
+    <string name="action_delete">Delete</string>
+    <string name="add_participants">Add Participants</string>
+    <string name="meeting_at_capacity">Max Capactity Reached\n</string>
+    <string name="could_not_add_participant">Participant could not be added</string>
+    <string name="no_users_to_add">No users</string>
+    <string name="remove_participants">Remove Participants</string>
+    <string name="no_participants_to_remove">Nothing to remove.</string>
+    <string name="could_not_remove_participant">Participant could not be removed</string>
+    <string name="list_participants">List Participants</string>
+    <string name="no_participants">No participants added yet</string>
+    <string name="label_DisplayName">Display Name:</string>
+    <string name="label_username">Username:</string>
+    <string name="label_email">E-mail address:</string>
+    <string name="label_bio">Bio:</string>
+
+    <!-- Car-related strings (kept for future views) -->
+    <string name="button_addCar">Add Car</string>
+    <string name="hint_carMake">Car Make</string>
+    <string name="hint_carColor">Car Color</string>
+    <string name="hint_carName">Car Name</string>
+    <string name="menu_cancelCar">Cancel</string>
+    <string name="menu_addCar">Add</string>
+    <string name="enter_car_make">Please enter the car make</string>
+    <string name="enter_car_color">Please enter the car color</string>
+    <string name="enter_car_name">Please enter the car name</string>
+    <string name="save_car">Save Car</string>
+    <string name="menu_deleteCar">Delete</string>
+    <string name="menu_saveCar">Save</string>
 </resources>
