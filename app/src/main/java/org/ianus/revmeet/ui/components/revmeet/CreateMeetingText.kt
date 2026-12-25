@@ -1,3 +1,4 @@
+package org.ianus.revmeet.ui.components.revmeet
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
@@ -24,13 +25,13 @@ fun CreateText(modifier: Modifier = Modifier) {
         ),
         verticalArrangement = Arrangement.spacedBy(24.dp)) {
         Text(
-            text = stringResource(R.string.createMeetingTitle),
+            text = stringResource(R.string.create_meeting_title),
             fontWeight = FontWeight.Bold,
-            fontSize = 28.sp,
+            fontSize = 20.sp,
             color = Color.Black
         )
         Text(
-            text = stringResource(R.string.createMeetingSubtitle),
+            text = stringResource(R.string.create_meeting_subtitle),
             fontWeight = FontWeight.Bold,
             fontSize = 20.sp,
             color = MaterialTheme.colorScheme.tertiary

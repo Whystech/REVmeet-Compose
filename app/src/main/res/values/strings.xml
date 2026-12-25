@@ -1,27 +1,35 @@
 <resources>
-    <string name="button_addMeet">Add Meet</string>
-    <string name="text_Title">Title</string>
-    <string name="text_titleHint">Enter Title</string>
-    <string name="text_Description">Description</string>
-    <string name="text_descriptionHint">Enter Description</string>
+    <string name="button_add_meet">Add Meet</string>
+    <string name="text_title">Title</string>
+    <string name="text_title_hint">Enter Title</string>
+    <string name="text_description">Description</string>
+    <string name="text_description_hint">Enter Description</string>
     <string name="app_name">REVmeet</string>
     <string name="open_add_meeting">Add meeting</string>
     <string name="open_meeting_list">View meetings</string>
+    <string name="nav_meetings">Meetings</string>
+    <string name="nav_add_meeting">Add meeting</string>
+    <string name="nav_about">About</string>
+    <string name="menu_about">About REVmeet</string>
+    <string name="menu_add_meeting">Add Meeting</string>
+    <string name="navigate_back">Back</string>
+    <string name="more_options">More options</string>
+    <string name="about_message">REVmeet helps you create and view car meetings.</string>
     <!-- Stationary / driving type of meeting strings -->\
     <string name="stationary">Static</string>
     <string name="driving">Driving</string>
     <!-- Totals -->
-    <string name="totalMeetings">Number of Meetings : </string>
-    <string name="totalMeetingsSoFar">€%d</string>
-    <string name="totalUsers">Number of Registered Users : </string>
-    <string name="totalUsersSoFar">€%d</string>
-    <string name="totalCars">Number of Registered Cars : </string>
-    <string name="totalSoFar">€%d</string>
+    <string name="total_meetings">Number of Meetings : </string>
+    <string name="total_meetings_so_far">€%d</string>
+    <string name="total_users">Number of Registered Users : </string>
+    <string name="total_users_so_far">€%d</string>
+    <string name="total_cars">Number of Registered Cars : </string>
+    <string name="total_so_far">€%d</string>
     <!-- Create Meeting -->
-    <string name="createMeetingTitle">Create Meeting</string>
-    <string name="createMeetingSubtitle">Add details for your meeting</string>
+    <string name="create_meeting_title">Create Meeting</string>
+    <string name="create_meeting_subtitle">Add details for your meeting</string>
     <!-- Location types -->
-    <string-array name="typeOfLocation">
+    <string-array name="type_of_location">
         <item>Parking lot</item>
         <item>Cafe</item>
         <item>Viewpoint</item>
@@ -50,22 +58,22 @@
     <string name="could_not_remove_participant">Participant could not be removed</string>
     <string name="list_participants">List Participants</string>
     <string name="no_participants">No participants added yet</string>
-    <string name="label_DisplayName">Display Name:</string>
+    <string name="label_display_name">Display Name:</string>
     <string name="label_username">Username:</string>
     <string name="label_email">E-mail address:</string>
     <string name="label_bio">Bio:</string>
 
     <!-- Car-related strings (kept for future views) -->
-    <string name="button_addCar">Add Car</string>
-    <string name="hint_carMake">Car Make</string>
-    <string name="hint_carColor">Car Color</string>
-    <string name="hint_carName">Car Name</string>
-    <string name="menu_cancelCar">Cancel</string>
-    <string name="menu_addCar">Add</string>
+    <string name="button_add_car">Add Car</string>
+    <string name="hint_car_make">Car Make</string>
+    <string name="hint_car_color">Car Color</string>
+    <string name="hint_car_name">Car Name</string>
+    <string name="menu_cancel_car">Cancel</string>
+    <string name="menu_add_car">Add Car</string>
     <string name="enter_car_make">Please enter the car make</string>
     <string name="enter_car_color">Please enter the car color</string>
     <string name="enter_car_name">Please enter the car name</string>
     <string name="save_car">Save Car</string>
-    <string name="menu_deleteCar">Delete</string>
-    <string name="menu_saveCar">Save</string>
+    <string name="menu_delete_car">Delete</string>
+    <string name="menu_save_car">Save</string>
 </resources>

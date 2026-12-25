@@ -1,6 +1,5 @@
 package org.ianus.revmeet.ui.components.revmeet
 
-import CreateText
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row

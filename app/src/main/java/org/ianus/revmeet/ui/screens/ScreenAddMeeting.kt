@@ -7,6 +7,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Edit
@@ -35,25 +37,31 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import org.ianus.revmeet.R
-import org.ianus.revmeet.addMeet
 import org.ianus.revmeet.ui.theme.REVMeetTheme
 import org.ianus.revmeet.ui.components.revmeet.RadioButtonGroup
+import org.ianus.revmeet.ui.components.revmeet.CreateText
 
 // Customized error handling to be able to trigger errors for both title and description.
 @Composable
-fun AddMeet(modifier: Modifier = Modifier) {
+fun AddMeet(
+    modifier: Modifier = Modifier,
+    onAddMeeting: (String, String, String) -> Unit
+) {
     var title by remember { mutableStateOf("") }
     var description by remember { mutableStateOf ("")}
     var showTitleError by remember { mutableStateOf(false) }
     var showDescriptionError by remember { mutableStateOf(false) }
     var typeOfMeet by remember { mutableStateOf ("Static")}
+
     Column(
         modifier = modifier
             .fillMaxSize()
+            .verticalScroll(rememberScrollState())
             .padding(all = 8.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
         horizontalAlignment = Alignment.Start
     ) {
+        CreateText()
         OutlinedTextField(
             colors = OutlinedTextFieldDefaults.colors(
                 focusedBorderColor = MaterialTheme.colorScheme.primary,
@@ -67,7 +75,7 @@ fun AddMeet(modifier: Modifier = Modifier) {
             },
             isError = showTitleError,
             modifier = Modifier.fillMaxWidth(),
-            label = { Text(stringResource(id = R.string.text_titleHint)) },
+            label = { Text(stringResource(id = R.string.text_title_hint)) },
             trailingIcon = {
                 if (showTitleError)
                     Icon(
@@ -95,7 +103,7 @@ fun AddMeet(modifier: Modifier = Modifier) {
             },
             isError = showDescriptionError,
             modifier = Modifier.fillMaxWidth(),
-            label = { Text(stringResource(id = R.string.text_descriptionHint)) },
+            label = { Text(stringResource(id = R.string.text_description_hint)) },
             trailingIcon = {
                 if (showDescriptionError)
                     Icon(
@@ -126,7 +134,7 @@ fun AddMeet(modifier: Modifier = Modifier) {
                     showDescriptionError = true
                 }
                 else {
-                    addMeet(title, description, typeOfMeet)
+                    onAddMeeting(title, description, typeOfMeet)
                 }
             },
             modifier = Modifier.align(Alignment.CenterHorizontally),
@@ -134,7 +142,7 @@ fun AddMeet(modifier: Modifier = Modifier) {
         ) {
             Icon(Icons.Default.Add, contentDescription = "Add")
             Spacer(modifier = Modifier.width(width = 4.dp))
-            Text(stringResource(id = R.string.button_addMeet))
+            Text(stringResource(id = R.string.button_add_meet))
         }
     }
 }
@@ -181,7 +189,8 @@ fun AddMeetPreview() {
             )
         { innerPadding ->
             AddMeet(
-                modifier = Modifier.padding(innerPadding)
+                modifier = Modifier.padding(innerPadding),
+                onAddMeeting = { _, _, _ -> }
             )
         }
     }
