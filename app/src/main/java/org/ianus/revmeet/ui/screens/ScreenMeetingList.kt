@@ -23,11 +23,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
 import org.ianus.revmeet.R
+import androidx.compose.material3.FilledTonalButton
 
 @Composable
 fun ScreenMeetingList(
     meetings: List<MeetingModel>,
     onDeleteMeeting: (MeetingModel) -> Unit,
+    onOpenMeeting: (Long) -> Unit,
     modifier: Modifier = Modifier
 ) {
     LazyColumn(modifier = modifier.fillMaxSize().padding(8.dp)) {
@@ -39,6 +41,10 @@ fun ScreenMeetingList(
                     Text(text = meeting.title)
                     Text(text = meeting.description)
                     Text(text = meeting.typeOfMeet)
+
+                    FilledTonalButton(onClick = { onOpenMeeting(meeting.id) }) {
+                        Text(text = stringResource(R.string.action_show_details))
+                    }
 
                     Button(onClick = { showDeleteDialog = true }) {
                         Text(text = stringResource(R.string.action_delete))
@@ -78,7 +84,8 @@ fun MeetingListPreview() {
             meetings = listOf(
                 MeetingModel(title = "Car meet", description = "Meet at the park", typeOfMeet = "Static")
             ),
-            onDeleteMeeting = {}
+            onDeleteMeeting = {},
+            onOpenMeeting = {}
         )
     }
 }

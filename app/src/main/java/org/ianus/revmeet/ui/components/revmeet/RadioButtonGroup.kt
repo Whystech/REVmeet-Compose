@@ -25,13 +25,13 @@ import org.ianus.revmeet.ui.theme.REVMeetTheme
 @Composable
 fun RadioButtonGroup(
     modifier: Modifier = Modifier,
+    selectedType: String,
     onMeetTypeChange: (String) -> Unit) {
 
     val radioOptions = listOf(
         stringResource(R.string.stationary),
         stringResource(R.string.driving),
     )
-    var meetType by remember { mutableStateOf(radioOptions[0]) }
     OutlinedCard(
         modifier = Modifier.fillMaxWidth()
 
@@ -50,10 +50,9 @@ fun RadioButtonGroup(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     RadioButton(
 
-                        selected = (meetTypeText == meetType),
+                        selected = (meetTypeText == selectedType),
                         onClick = {
-                            meetType = meetTypeText
-                            onMeetTypeChange(meetType)
+                            onMeetTypeChange(meetTypeText)
                         }
                     )
                     Text(
@@ -72,6 +71,6 @@ fun RadioButtonGroup(
 @Composable
 fun RadioButtonGroupPreview() {
     REVMeetTheme {
-        RadioButtonGroup(onMeetTypeChange = {})
+        RadioButtonGroup(onMeetTypeChange = {}, selectedType = "Driving")
     }
 }

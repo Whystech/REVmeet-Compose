@@ -15,6 +15,7 @@ import androidx.compose.runtime.getValue
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import org.ianus.revmeet.ui.screens.AddMeetingViewModel
 import org.ianus.revmeet.ui.screens.MeetingListViewModel
+import org.ianus.revmeet.ui.screens.ScreenMeetingDetails
 
 @Composable
 fun NavHostProvider(
@@ -32,7 +33,10 @@ fun NavHostProvider(
             val savedMeetings by viewModel.meetings.collectAsState()
             ScreenMeetingList(
                 meetings = savedMeetings,
-                onDeleteMeeting = viewModel::deleteMeeting
+                onDeleteMeeting = viewModel::deleteMeeting,
+                onOpenMeeting = { meetingId ->
+                    navController.navigateToMeetingDetails(meetingId)
+                }
             )
         }
 
@@ -41,5 +45,16 @@ fun NavHostProvider(
 
         }
         composable(About.route) { ScreenAbout() }
+
+        /// Point to the meeting details composable
+        composable(
+            route = MeetingDetails.route,
+            arguments = MeetingDetails.arguments
+        ) {
+            ScreenMeetingDetails()
+        }
     }
+}
+private fun NavHostController.navigateToMeetingDetails(meetingId: Long) {
+    navigate("meeting_details/$meetingId")
 }

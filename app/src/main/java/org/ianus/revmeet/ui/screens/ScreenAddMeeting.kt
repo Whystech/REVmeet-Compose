@@ -27,6 +27,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -38,20 +39,28 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import org.ianus.revmeet.R
 import org.ianus.revmeet.ui.theme.REVMeetTheme
+import org.ianus.revmeet.ui.components.revmeet.LocationTypeDropdown
+import org.ianus.revmeet.ui.components.revmeet.MeetingStartTimePicker
 import org.ianus.revmeet.ui.components.revmeet.RadioButtonGroup
 import org.ianus.revmeet.ui.components.revmeet.CreateText
+import org.ianus.revmeet.ui.components.revmeet.ParticipantLimitSlider
 
 // Customized error handling to be able to trigger errors for both title and description.
 @Composable
 fun AddMeet(
     modifier: Modifier = Modifier,
-    onAddMeeting: (String, String, String) -> Unit
+    onAddMeeting: (String, String, String, String, Int, Long) -> Unit
 ) {
     var title by remember { mutableStateOf("") }
     var description by remember { mutableStateOf ("")}
     var showTitleError by remember { mutableStateOf(false) }
     var showDescriptionError by remember { mutableStateOf(false) }
+    var showStartTimeError by remember { mutableStateOf(false) }
     var typeOfMeet by remember { mutableStateOf ("Static")}
+    val defaultLocationType = stringResource(R.string.location_parking_lot)
+    var typeOfLocation by remember { mutableStateOf(defaultLocationType) }
+    var maxNumberOfParticipants by remember { mutableIntStateOf(2) }
+    var startsAt by remember { mutableStateOf(0L) }
 
     Column(
         modifier = modifier
@@ -119,11 +128,35 @@ fun AddMeet(
             supportingText = { ShowSupportText(showDescriptionError) }
         )
 
-
-
-        RadioButtonGroup(onMeetTypeChange = { selectedType ->
-            typeOfMeet = selectedType
-        })
+        RadioButtonGroup(
+            selectedType = typeOfMeet,
+            onMeetTypeChange = { selectedType ->
+                typeOfMeet = selectedType
+            }
+        )
+        LocationTypeDropdown(
+            selectedType = typeOfLocation,
+            onLocationTypeChange = { selectedType ->
+                typeOfLocation = selectedType
+            }
+        )
+        ParticipantLimitSlider(
+            limit = maxNumberOfParticipants,
+            onLimitChange = { maxNumberOfParticipants = it }
+        )
+        MeetingStartTimePicker(
+            startsAt = startsAt,
+            onStartTimeChange = {
+                startsAt = it
+                showStartTimeError = false
+            }
+        )
+        if (showStartTimeError) {
+            Text(
+                text = stringResource(R.string.start_time_required),
+                color = MaterialTheme.colorScheme.error
+            )
+        }
 
         Button(
             onClick = {
@@ -133,8 +166,11 @@ fun AddMeet(
                 else if (description.isEmpty()) {
                     showDescriptionError = true
                 }
+                else if (startsAt == 0L) {
+                    showStartTimeError = true
+                }
                 else {
-                    onAddMeeting(title, description, typeOfMeet)
+                    onAddMeeting(title, description, typeOfMeet, typeOfLocation, maxNumberOfParticipants, startsAt)
                 }
             },
             modifier = Modifier.align(Alignment.CenterHorizontally),
@@ -190,7 +226,7 @@ fun AddMeetPreview() {
         { innerPadding ->
             AddMeet(
                 modifier = Modifier.padding(innerPadding),
-                onAddMeeting = { _, _, _ -> }
+                onAddMeeting = { _, _, _, _, _, _ -> }
             )
         }
     }

@@ -13,12 +13,22 @@ class AddMeetingViewModel @Inject constructor(
     private val repository: MeetingRepository
 ) : ViewModel() {
 
-    fun addMeeting(title: String, description: String, typeOfMeet: String) {
+    fun addMeeting(
+        title: String,
+        description: String,
+        typeOfMeet: String,
+        typeOfLocation: String,
+        maxNumberOfParticipants: Int,
+        startsAt: Long
+    ) {
         viewModelScope.launch {
             val meeting = MeetingModel(
                 title = title,
                 description = description,
-                typeOfMeet = typeOfMeet
+                typeOfMeet = typeOfMeet,
+                typeOfLocation = typeOfLocation,
+                maxNumberOfParticipants = maxNumberOfParticipants,
+                startsAt = startsAt
             )
             repository.insert(meeting)
         }
