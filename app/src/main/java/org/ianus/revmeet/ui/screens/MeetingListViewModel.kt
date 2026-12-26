@@ -26,4 +26,9 @@ class MeetingListViewModel @Inject constructor(
             }
         }
     }
+    fun deleteMeeting(meeting: MeetingModel) {
+        viewModelScope.launch {
+            repository.delete(meeting)
+        }
+    }
 }

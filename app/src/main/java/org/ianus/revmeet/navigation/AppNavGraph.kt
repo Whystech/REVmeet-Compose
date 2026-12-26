@@ -30,7 +30,10 @@ fun NavHostProvider(
         composable(Meetings.route) {
             val viewModel: MeetingListViewModel = hiltViewModel()
             val savedMeetings by viewModel.meetings.collectAsState()
-            ScreenMeetingList(meetings = savedMeetings)
+            ScreenMeetingList(
+                meetings = savedMeetings,
+                onDeleteMeeting = viewModel::deleteMeeting
+            )
         }
 
         composable(AddMeeting.route) {

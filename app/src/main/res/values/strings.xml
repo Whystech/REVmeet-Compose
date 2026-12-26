@@ -25,7 +25,7 @@
     <string name="total_users_so_far">€%d</string>
     <string name="total_cars">Number of Registered Cars : </string>
     <string name="total_so_far">€%d</string>
-    <!-- Create Meeting -->
+    <!-- Create Meeting Top Text -->
     <string name="create_meeting_title">Create Meeting</string>
     <string name="create_meeting_subtitle">Add details for your meeting</string>
     <!-- Location types -->
@@ -76,4 +76,9 @@
     <string name="save_car">Save Car</string>
     <string name="menu_delete_car">Delete</string>
     <string name="menu_save_car">Save</string>
+
+    <!-- CRUD meeting -->
+    <string name="confirm_delete_meeting">Delete meeting?</string>
+    <string name="confirm_delete_meeting_message">This meeting will be deleted.</string>
+    <string name="action_cancel">Cancel</string>
 </resources>
