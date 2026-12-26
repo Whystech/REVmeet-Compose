@@ -1,0 +1,26 @@
+package org.ianus.revmeet.ui.screens
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
+import kotlinx.coroutines.launch
+import org.ianus.revmeet.data.repository.MeetingRepository
+import org.ianus.revmeet.models.MeetingModel
+
+@HiltViewModel
+class AddMeetingViewModel @Inject constructor(
+    private val repository: MeetingRepository
+) : ViewModel() {
+
+    fun addMeeting(title: String, description: String, typeOfMeet: String) {
+        viewModelScope.launch {
+            val meeting = MeetingModel(
+                title = title,
+                description = description,
+                typeOfMeet = typeOfMeet
+            )
+            repository.insert(meeting)
+        }
+    }
+}

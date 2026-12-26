@@ -8,12 +8,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import org.ianus.revmeet.models.MeetingModel
 import org.ianus.revmeet.navigation.About
 import org.ianus.revmeet.navigation.Meetings
 import org.ianus.revmeet.navigation.NavHostProvider
@@ -23,11 +21,11 @@ import org.ianus.revmeet.ui.components.general.TopAppBarProvider
 import org.ianus.revmeet.ui.theme.REVMeetTheme
 import timber.log.Timber
 import org.ianus.revmeet.navigation.AddMeeting
+import dagger.hilt.android.AndroidEntryPoint
 
 
-// Compose observes additions so the list screen stays in sync.
-val meetings = mutableStateListOf<MeetingModel>()
 
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -68,18 +66,7 @@ fun REVmeetApp(navController: NavHostController = rememberNavController()) {
         NavHostProvider(
             navController = navController,
             paddingValues = paddingValues,
-            meetings = meetings,
-            onAddMeeting = ::addMeet
         )
     }
 }
 
-fun addMeet(title: String, description: String, typeOfMeet: String) {
-    val meeting = MeetingModel()
-    meeting.title = title
-    meeting.description = description
-    meeting.typeOfMeet = typeOfMeet
-    meetings.add(meeting)
-    Timber.i("Title entered: ${meeting.title}")
-    Timber.i("Meetings : $meetings")
-}

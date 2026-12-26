@@ -7,25 +7,36 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
-import org.ianus.revmeet.models.MeetingModel
 import org.ianus.revmeet.ui.screens.AddMeet
 import org.ianus.revmeet.ui.screens.ScreenAbout
 import org.ianus.revmeet.ui.screens.ScreenMeetingList
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import org.ianus.revmeet.ui.screens.AddMeetingViewModel
+import org.ianus.revmeet.ui.screens.MeetingListViewModel
 
 @Composable
 fun NavHostProvider(
     navController: NavHostController,
     paddingValues: PaddingValues,
-    meetings: List<MeetingModel>,
-    onAddMeeting: (String, String, String) -> Unit
 ) {
+    val addMeetingViewModel: AddMeetingViewModel = hiltViewModel()
     NavHost(
         navController = navController,
         startDestination = Meetings.route,
         modifier = Modifier.padding(paddingValues)
     ) {
-        composable(Meetings.route) { ScreenMeetingList(meetings = meetings) }
-        composable(AddMeeting.route) { AddMeet(onAddMeeting = onAddMeeting) }
+        composable(Meetings.route) {
+            val viewModel: MeetingListViewModel = hiltViewModel()
+            val savedMeetings by viewModel.meetings.collectAsState()
+            ScreenMeetingList(meetings = savedMeetings)
+        }
+
+        composable(AddMeeting.route) {
+            AddMeet(onAddMeeting = addMeetingViewModel::addMeeting)
+
+        }
         composable(About.route) { ScreenAbout() }
     }
 }
