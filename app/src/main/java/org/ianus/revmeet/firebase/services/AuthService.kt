@@ -8,6 +8,7 @@ typealias FirebaseSignInResponse = Response<FirebaseUser>
 interface AuthService {
     val currentUserId: String
     val currentUser: FirebaseUser?
+    val email: String?
     val isUserAuthenticatedInFirebase: Boolean
 
     suspend fun authenticateUser(email: String, password: String): FirebaseSignInResponse

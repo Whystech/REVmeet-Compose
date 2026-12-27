@@ -12,7 +12,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.fontResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -38,7 +38,8 @@ fun ProfileScreen(
         Spacer(modifier = Modifier.height(10.dp))
      //   if(loginViewModel.currentUser?.photoUrl?.path.isNullOrEmpty())
             BasicContent(
-                displayName = profileViewModel.displayName
+                displayName = profileViewModel.displayName,
+                email = profileViewModel.email
             )
 //        else
 //            ProfileContent(
@@ -54,7 +55,7 @@ fun ProfileScreen(
                 registerViewModel.resetRegisterFlow()
             },
             colors = ButtonDefaults.buttonColors(
-                contentColor = Color.White,
+                contentColor = MaterialTheme.colorScheme.onTertiary,
                 containerColor = MaterialTheme.colorScheme.tertiary
             ),
         ) {

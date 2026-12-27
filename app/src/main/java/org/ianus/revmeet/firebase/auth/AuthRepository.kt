@@ -46,4 +46,7 @@ class AuthRepository
         firebaseAuth.signOut()
     }
 
+    override val email: String?
+        get() = firebaseAuth.currentUser?.email
+
 }

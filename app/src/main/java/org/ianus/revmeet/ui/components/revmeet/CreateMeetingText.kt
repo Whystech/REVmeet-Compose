@@ -6,13 +6,13 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.ianus.revmeet.R
+import org.ianus.revmeet.ui.theme.ActuateFontFamily
 import org.ianus.revmeet.ui.theme.REVMeetTheme
 
 
@@ -26,12 +26,14 @@ fun CreateText(modifier: Modifier = Modifier) {
         verticalArrangement = Arrangement.spacedBy(24.dp)) {
         Text(
             text = stringResource(R.string.create_meeting_title),
+            fontFamily = ActuateFontFamily,
             fontWeight = FontWeight.Bold,
             fontSize = 20.sp,
-            color = Color.Black
+            color = MaterialTheme.colorScheme.onSurface
         )
         Text(
             text = stringResource(R.string.create_meeting_subtitle),
+            fontFamily = ActuateFontFamily,
             fontWeight = FontWeight.Bold,
             fontSize = 20.sp,
             color = MaterialTheme.colorScheme.tertiary

@@ -3,23 +3,28 @@ package org.ianus.revmeet.data.repository
 import kotlinx.coroutines.flow.Flow
 import org.ianus.revmeet.data.room.MeetingDao
 import org.ianus.revmeet.models.MeetingModel
+import timber.log.Timber
 
 class MeetingRepository(private val meetingDao: MeetingDao) {
-    fun getAll(): Flow<List<MeetingModel>> = meetingDao.getAll()
+    fun getAll(email: String): Flow<List<MeetingModel>> =
+        meetingDao.getAll(email)
 
-    fun get(id: Long): Flow<MeetingModel> = meetingDao.get(id)
+    fun get(email: String, id: Long): Flow<MeetingModel?> =
+        meetingDao.get(id = id, email = email)
 
-    suspend fun insert(meeting: MeetingModel) {
-        meetingDao.insert(meeting)
+    suspend fun insert(email: String, meeting: MeetingModel) {
+        meetingDao.insert(meeting.copy(email = email))
     }
 
-    suspend fun delete(meeting: MeetingModel) {
-        meetingDao.delete(meeting)
+    suspend fun delete(email: String, meeting: MeetingModel) {
+        val deleted = meetingDao.delete(id = meeting.id, email = email)
+        if (deleted == 0) Timber.w("Delete did not match a meeting for this user")
     }
 
-    suspend fun update(meeting: MeetingModel) {
-        meetingDao.update(
+    suspend fun update(email: String, meeting: MeetingModel) {
+        val updated = meetingDao.update(
             id = meeting.id,
+            email = email,
             title = meeting.title,
             description = meeting.description,
             typeOfLocation = meeting.typeOfLocation,
@@ -30,5 +35,6 @@ class MeetingRepository(private val meetingDao: MeetingDao) {
             lat = meeting.lat,
             lng = meeting.lng
         )
+        if (updated == 0) Timber.w("Update did not match a meeting for this user")
     }
 }

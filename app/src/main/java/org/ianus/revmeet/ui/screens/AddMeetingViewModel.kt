@@ -7,10 +7,12 @@ import javax.inject.Inject
 import kotlinx.coroutines.launch
 import org.ianus.revmeet.data.repository.MeetingRepository
 import org.ianus.revmeet.models.MeetingModel
+import org.ianus.revmeet.firebase.services.AuthService
 
 @HiltViewModel
 class AddMeetingViewModel @Inject constructor(
-    private val repository: MeetingRepository
+    private val repository: MeetingRepository,
+    private val authService: AuthService
 ) : ViewModel() {
 
     fun addMeeting(
@@ -30,7 +32,7 @@ class AddMeetingViewModel @Inject constructor(
                 maxNumberOfParticipants = maxNumberOfParticipants,
                 startsAt = startsAt
             )
-            repository.insert(meeting)
+            repository.insert(authService.email!!, meeting)
         }
     }
 }

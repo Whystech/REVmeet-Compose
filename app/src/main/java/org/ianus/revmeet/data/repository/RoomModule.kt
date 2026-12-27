@@ -10,6 +10,8 @@ import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
 import org.ianus.revmeet.data.room.AppDatabase
 import org.ianus.revmeet.data.room.MeetingDao
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
 
 @Module
 @InstallIn(SingletonComponent::class)

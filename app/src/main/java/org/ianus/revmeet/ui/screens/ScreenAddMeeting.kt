@@ -94,7 +94,7 @@ fun AddMeet(
                 else
                     Icon(
                         Icons.Default.Edit, contentDescription = "add/edit",
-                        tint = Color.Black
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant
                     )
             } ,
             supportingText = { ShowSupportText(showTitleError) }
@@ -122,7 +122,7 @@ fun AddMeet(
                 else
                     Icon(
                         Icons.Default.Edit, contentDescription = "add/edit",
-                        tint = Color.Black
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant
                     )
             } ,
             supportingText = { ShowSupportText(showDescriptionError) }
@@ -133,6 +133,10 @@ fun AddMeet(
             onMeetTypeChange = { selectedType ->
                 typeOfMeet = selectedType
             }
+        )
+        Text(
+            text = "Type of Location",
+            style = MaterialTheme.typography.titleSmall
         )
         LocationTypeDropdown(
             selectedType = typeOfLocation,

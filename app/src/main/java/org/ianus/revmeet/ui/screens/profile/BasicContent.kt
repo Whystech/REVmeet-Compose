@@ -11,7 +11,8 @@ import org.ianus.revmeet.ui.components.general.HeadingLogoComponent
 
 @Composable
 fun BasicContent(
-    displayName: String
+    displayName: String,
+    email: String?
 ) {
     Column(
         modifier = Modifier.fillMaxWidth().padding(4.dp),
@@ -26,5 +27,8 @@ fun BasicContent(
             text = displayName,
             fontSize = 24.sp
         )
+        if (email != null) {
+            Text(text = email)
+        }
     }
 }

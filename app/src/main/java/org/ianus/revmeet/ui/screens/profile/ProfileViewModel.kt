@@ -15,6 +15,7 @@ class ProfileViewModel @Inject constructor(
 ) : ViewModel() {
 
     val displayName get() = auth.currentUser?.displayName.toString()
+    val email get() = authService.email
     val photoUrl get() = auth.currentUser?.photoUrl.toString()
 
     fun signOut() {

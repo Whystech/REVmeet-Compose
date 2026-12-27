@@ -6,7 +6,7 @@ import org.ianus.revmeet.models.MeetingModel
 
 @Database(
     entities = [MeetingModel::class],
-    version = 1,
+    version = 2,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {

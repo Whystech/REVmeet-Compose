@@ -2,6 +2,7 @@ package org.ianus.revmeet.models
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
+import androidx.room.ColumnInfo
 
 @Entity
 data class MeetingModel(@PrimaryKey(autoGenerate = true)
@@ -14,6 +15,8 @@ var startsAt: Long = 0L,
 var organizerUserId: Long = 0L,
 var typeOfMeet: String = "" ,
 var lat : Double = 0.0,
-var lng: Double = 0.0)
+var lng: Double = 0.0,
+@ColumnInfo(defaultValue = "''")
+var email: String = "")
 
 

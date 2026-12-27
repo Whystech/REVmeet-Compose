@@ -9,6 +9,7 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
@@ -17,10 +18,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import org.ianus.revmeet.R
 import org.ianus.revmeet.navigation.AppDestination
+import org.ianus.revmeet.ui.theme.ActuateFontFamily
 import androidx.compose.foundation.layout.Column
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -38,16 +39,19 @@ fun TopAppBarProvider(
     TopAppBar(
         title = {
             Column {
-                Text(stringResource(currentScreen.label))
-                if (name.isNotEmpty()) Text(name)
-                if (email.isNotEmpty()) Text(email)
+                Text(
+                    text = stringResource(currentScreen.label),
+                    fontFamily = ActuateFontFamily
+                )
+               // if (name.isNotEmpty()) Text(name)
+               // if (email.isNotEmpty()) Text(email)
             }
         },
         colors = TopAppBarDefaults.topAppBarColors(
-            containerColor = Color.Black,
-            titleContentColor = Color.White,
-            navigationIconContentColor = Color.White,
-            actionIconContentColor = Color.White
+            containerColor = MaterialTheme.colorScheme.primary,
+            titleContentColor = MaterialTheme.colorScheme.onPrimary,
+            navigationIconContentColor = MaterialTheme.colorScheme.onPrimary,
+            actionIconContentColor = MaterialTheme.colorScheme.onPrimary
         ),
         navigationIcon = {
             if (canNavigateBack) {

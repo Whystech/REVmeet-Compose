@@ -9,10 +9,12 @@ import javax.inject.Inject
 import kotlinx.coroutines.launch
 import org.ianus.revmeet.data.repository.MeetingRepository
 import org.ianus.revmeet.models.MeetingModel
+import org.ianus.revmeet.firebase.services.AuthService
 
 @HiltViewModel
 class MeetingDetailsViewModel @Inject constructor(
     private val repository: MeetingRepository,
+    private val authService: AuthService,
     savedStateHandle: SavedStateHandle
 ) : ViewModel() {
 
@@ -21,7 +23,7 @@ class MeetingDetailsViewModel @Inject constructor(
 
     init {
         viewModelScope.launch {
-            repository.get(id).collect { savedMeeting ->
+            repository.get(authService.email!!, id).collect { savedMeeting ->
                 meeting.value = savedMeeting
             }
         }
@@ -29,7 +31,7 @@ class MeetingDetailsViewModel @Inject constructor(
 
     fun updateMeeting(meeting: MeetingModel) {
         viewModelScope.launch {
-            repository.update(meeting)
+            repository.update(authService.email!!, meeting)
         }
     }
 }

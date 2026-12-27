@@ -28,7 +28,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalFocusManager
-import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
@@ -72,7 +71,7 @@ fun NormalTextComponent(value: String) {
             fontSize = 24.sp,
             fontWeight = FontWeight.Normal,
             fontStyle = FontStyle.Normal
-        ), color = colorResource(id = R.color.black),
+        ), color = MaterialTheme.colorScheme.onSurface,
         textAlign = TextAlign.Center
     )
 }
@@ -88,7 +87,7 @@ fun HeadingTextComponent(value: String) {
             fontSize = 30.sp,
             fontWeight = FontWeight.Bold,
             fontStyle = FontStyle.Normal
-        ), color = colorResource(id = R.color.black),
+        ), color = MaterialTheme.colorScheme.onSurface,
         textAlign = TextAlign.Center
     )
 }
@@ -105,8 +104,8 @@ fun HeadingLogoComponent() {
                 .fillMaxWidth()
         ) {
             Image(
-                painter = painterResource(id = R.drawable.ic_launcher_foreground),
-                contentDescription = "rose image",
+                painter = painterResource(id = R.mipmap.ic_launcher_foreground),
+                contentDescription = null,
                 modifier = Modifier
                     .size(180.dp)
                     .clip(CircleShape),
@@ -279,18 +278,20 @@ fun ClickableTextComponent(value: String, onTextSelected: (String) -> Unit) {
         }
     }
 
-    ClickableText(text = annotatedString, onClick = { offset ->
+    ClickableText(
+        text = annotatedString,
+        style = TextStyle(color = MaterialTheme.colorScheme.onSurface),
+        onClick = { offset ->
+            annotatedString.getStringAnnotations(offset, offset)
+                .firstOrNull()?.also { span ->
+                    Log.d("ClickableTextComponent", "{${span.item}}")
 
-        annotatedString.getStringAnnotations(offset, offset)
-            .firstOrNull()?.also { span ->
-                Log.d("ClickableTextComponent", "{${span.item}}")
-
-                if ((span.item == termsAndConditionsText) || (span.item == privacyPolicyText)) {
-                    onTextSelected(span.item)
+                    if ((span.item == termsAndConditionsText) || (span.item == privacyPolicyText)) {
+                        onTextSelected(span.item)
+                    }
                 }
-            }
-
-    })
+        }
+    )
 }
 
 @Composable
@@ -314,9 +315,9 @@ fun ButtonComponent(value: String, onButtonClicked: () -> Unit, isEnabled: Boole
                 .background(
                     brush = Brush.horizontalGradient(
                         colors = listOf(
-    MaterialTheme.colorScheme.secondary,
-    MaterialTheme.colorScheme.primary,
-)
+                            MaterialTheme.colorScheme.secondary,
+                            MaterialTheme.colorScheme.primary
+                        )
                     ),
                     shape = RoundedCornerShape(50.dp)
                 ),
@@ -325,7 +326,7 @@ fun ButtonComponent(value: String, onButtonClicked: () -> Unit, isEnabled: Boole
             Text(
                 text = value,
                 fontSize = 18.sp,
-                color = Color.White,
+                color = MaterialTheme.colorScheme.onPrimary,
                 fontWeight = FontWeight.Bold
             )
         }
@@ -343,7 +344,7 @@ fun DividerTextComponent() {
             modifier = Modifier
                 .fillMaxWidth()
                 .weight(1f),
-            color = Color.Gray,
+            color = MaterialTheme.colorScheme.outline,
             thickness = 1.dp
         )
 
@@ -351,13 +352,13 @@ fun DividerTextComponent() {
             modifier = Modifier.padding(8.dp),
             text = stringResource(R.string.or),
             fontSize = 18.sp,
-            color = Color.Black
+            color = MaterialTheme.colorScheme.onSurface
         )
         Divider(
             modifier = Modifier
                 .fillMaxWidth()
                 .weight(1f),
-            color = Color.Gray,
+            color = MaterialTheme.colorScheme.outline,
             thickness = 1.dp
         )
     }
@@ -383,6 +384,7 @@ fun ClickableLoginTextComponent(tryingToLogin: Boolean = true, onTextSelected: (
             .heightIn(min = 40.dp),
         style = TextStyle(
             fontSize = 21.sp,
+            color = MaterialTheme.colorScheme.onSurface,
             fontWeight = FontWeight.Normal,
             fontStyle = FontStyle.Normal,
             textAlign = TextAlign.Center
@@ -414,7 +416,7 @@ fun UnderLinedTextComponent(value: String) {
             fontSize = 16.sp,
             fontWeight = FontWeight.Normal,
             fontStyle = FontStyle.Normal
-        ), color = Color.Gray,
+        ), color = MaterialTheme.colorScheme.onSurfaceVariant,
         textAlign = TextAlign.Center,
         textDecoration = TextDecoration.Underline
     )

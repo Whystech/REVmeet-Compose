@@ -2,32 +2,20 @@ package org.ianus.revmeet.ui.theme
 
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.material.Colors
+import androidx.compose.material.LocalContentColor
+import androidx.compose.material.MaterialTheme as Material2Theme
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
-import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalContext
-
-private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80,
-
-)
-
-private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40
-)
 
 @Composable
 fun REVMeetTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = true,
+    dynamicColor: Boolean = false,
     content: @Composable () -> Unit
 ) {
     val colorScheme = when {
@@ -42,7 +30,26 @@ fun REVMeetTheme(
 
     MaterialTheme(
         colorScheme = colorScheme,
-        typography = Typography,
-        content = content
-    )
+        typography = Typography
+    ) {
+        Material2Theme(
+            colors = Colors(
+                primary = colorScheme.primary,
+                primaryVariant = colorScheme.primaryContainer,
+                secondary = colorScheme.secondary,
+                secondaryVariant = colorScheme.secondaryContainer,
+                background = colorScheme.background,
+                surface = colorScheme.surface,
+                error = colorScheme.error,
+                onPrimary = colorScheme.onPrimary,
+                onSecondary = colorScheme.onSecondary,
+                onBackground = colorScheme.onBackground,
+                onSurface = colorScheme.onSurface,
+                onError = colorScheme.onError,
+                isLight = !darkTheme
+            )
+        ) {
+            CompositionLocalProvider(LocalContentColor provides colorScheme.onSurface, content = content)
+        }
+    }
 }

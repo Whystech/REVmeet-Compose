@@ -24,6 +24,7 @@ import org.ianus.revmeet.ui.components.revmeet.MeetingStartTimePicker
 import org.ianus.revmeet.ui.components.revmeet.RadioButtonGroup
 import org.ianus.revmeet.ui.components.revmeet.ParticipantLimitSlider
 import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
 
 @Composable
 fun ScreenMeetingDetails(
@@ -102,6 +103,10 @@ fun ScreenMeetingDetails(
                 onMeetTypeChange = { selectedType ->
                     typeOfMeet = selectedType
                 }
+            )
+            Text(
+                text = "Type of Location",
+                style = MaterialTheme.typography.titleSmall
             )
             LocationTypeDropdown(
                 selectedType = typeOfLocation,

@@ -10,10 +10,12 @@ import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.launch
 import org.ianus.revmeet.data.repository.MeetingRepository
 import org.ianus.revmeet.models.MeetingModel
+import org.ianus.revmeet.firebase.services.AuthService
 
 @HiltViewModel
 class MeetingListViewModel @Inject constructor(
-    private val repository: MeetingRepository
+    private val repository: MeetingRepository,
+    private val authService: AuthService
 ) : ViewModel() {
 
     private val _meetings = MutableStateFlow<List<MeetingModel>>(emptyList())
@@ -21,14 +23,14 @@ class MeetingListViewModel @Inject constructor(
 
     init {
         viewModelScope.launch {
-            repository.getAll().collect { savedMeetings ->
+            repository.getAll(authService.email!!).collect { savedMeetings ->
                 _meetings.value = savedMeetings
             }
         }
     }
     fun deleteMeeting(meeting: MeetingModel) {
         viewModelScope.launch {
-            repository.delete(meeting)
+            repository.delete(authService.email!!, meeting)
         }
     }
 }
