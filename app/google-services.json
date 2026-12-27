@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "105330615394",
+    "project_id": "revmeet-998fc",
+    "storage_bucket": "revmeet-998fc.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:105330615394:android:302dde0912e254b1539d3b",
+        "android_client_info": {
+          "package_name": "org.ianus.revmeet"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB8I4jebTCOyuOq1c7XXAL4Kq56vgVcGu4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

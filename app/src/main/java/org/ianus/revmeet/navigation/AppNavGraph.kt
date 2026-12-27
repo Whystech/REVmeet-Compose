@@ -16,17 +16,23 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import org.ianus.revmeet.ui.screens.AddMeetingViewModel
 import org.ianus.revmeet.ui.screens.MeetingListViewModel
 import org.ianus.revmeet.ui.screens.ScreenMeetingDetails
+import org.ianus.revmeet.ui.screens.home.HomeScreen
+import org.ianus.revmeet.ui.screens.login.LoginScreen
+import org.ianus.revmeet.ui.screens.profile.ProfileScreen
+import org.ianus.revmeet.ui.screens.register.RegisterScreen
 
 @Composable
 fun NavHostProvider(
+    modifier: Modifier = Modifier,
     navController: NavHostController,
+    startDestination: AppDestination = Meetings,
     paddingValues: PaddingValues,
 ) {
     val addMeetingViewModel: AddMeetingViewModel = hiltViewModel()
     NavHost(
         navController = navController,
-        startDestination = Meetings.route,
-        modifier = Modifier.padding(paddingValues)
+        startDestination = startDestination.route,
+        modifier = modifier.padding(paddingValues)
     ) {
         composable(Meetings.route) {
             val viewModel: MeetingListViewModel = hiltViewModel()
@@ -44,7 +50,30 @@ fun NavHostProvider(
             AddMeet(onAddMeeting = addMeetingViewModel::addMeeting)
 
         }
-        composable(About.route) { ScreenAbout() }
+                composable(About.route) { ScreenAbout() }
+
+        composable(Home.route) {
+            HomeScreen(modifier = modifier)
+        }
+
+        composable(Login.route) {
+            LoginScreen(navController = navController)
+        }
+
+        composable(Register.route) {
+            RegisterScreen(navController = navController)
+        }
+
+        composable(Profile.route) {
+            ProfileScreen(
+                onSignOut = {
+                    navController.navigate(Login.route) {
+                        popUpTo(navController.graph.id) { inclusive = false }
+                        launchSingleTop = true
+                    }
+                }
+            )
+        }
 
         /// Point to the meeting details composable
         composable(

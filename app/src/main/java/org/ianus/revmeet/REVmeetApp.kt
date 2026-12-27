@@ -19,9 +19,9 @@ import org.ianus.revmeet.navigation.allDestinations
 import org.ianus.revmeet.ui.components.general.BottomAppBarProvider
 import org.ianus.revmeet.ui.components.general.TopAppBarProvider
 import org.ianus.revmeet.ui.theme.REVMeetTheme
-import timber.log.Timber
 import org.ianus.revmeet.navigation.AddMeeting
 import dagger.hilt.android.AndroidEntryPoint
+import org.ianus.revmeet.ui.screens.home.HomeScreen
 
 
 
@@ -30,11 +30,9 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        Timber.plant(Timber.DebugTree())
-        Timber.i("REVMeet MainActivity started..")
-        setContent {
+                setContent {
             REVMeetTheme {
-                REVmeetApp()
+                HomeScreen()
             }
         }
     }

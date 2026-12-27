@@ -12,9 +12,13 @@ import org.ianus.revmeet.navigation.AppDestination
 import org.ianus.revmeet.navigation.bottomAppBarDestinations
 
 @Composable
-fun BottomAppBarProvider(navController: NavHostController, currentScreen: AppDestination) {
+fun BottomAppBarProvider(
+    navController: NavHostController,
+    currentScreen: AppDestination,
+    userDestinations: List<AppDestination> = bottomAppBarDestinations
+) {
     NavigationBar {
-        bottomAppBarDestinations.forEach { destination ->
+        userDestinations.forEach { destination ->
             NavigationBarItem(
                 selected = currentScreen == destination,
                 onClick = {

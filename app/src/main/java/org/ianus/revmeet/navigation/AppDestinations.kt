@@ -10,6 +10,10 @@ import org.ianus.revmeet.R
 import androidx.compose.material.icons.filled.Details
 import androidx.navigation.NavType
 import androidx.navigation.navArgument
+import androidx.compose.material.icons.automirrored.filled.Login
+import androidx.compose.material.icons.filled.AccountCircle
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Person
 
 interface AppDestination {
     val route: String
@@ -45,6 +49,31 @@ object MeetingDetails : AppDestination {
     )
 }
 
-val bottomAppBarDestinations = listOf(Meetings, AddMeeting, About)
+object Home : AppDestination {
+    override val route = "home"
+    override val label = R.string.app_name
+    override val icon = Icons.Filled.Home
+}
+
+object Profile : AppDestination {
+    override val route = "profile"
+    override val label = R.string.nav_profile
+    override val icon = Icons.Filled.Person
+}
+
+object Login : AppDestination {
+    override val route = "login"
+    override val label = R.string.login
+    override val icon = Icons.AutoMirrored.Filled.Login
+}
+
+object Register : AppDestination {
+    override val route = "register"
+    override val label = R.string.register
+    override val icon = Icons.Filled.AccountCircle
+}
+
+val bottomAppBarDestinations = listOf(AddMeeting, Meetings, About, Profile)
+val userSignedOutDestinations = listOf(Login, Register)
 val allDestinations: List<AppDestination> =
-    listOf(Meetings, AddMeeting, About, MeetingDetails)
+    listOf(Meetings, AddMeeting, About, MeetingDetails, Home, Profile, Login, Register)

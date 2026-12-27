@@ -21,6 +21,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import org.ianus.revmeet.R
 import org.ianus.revmeet.navigation.AppDestination
+import androidx.compose.foundation.layout.Column
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -28,11 +29,20 @@ fun TopAppBarProvider(
     currentScreen: AppDestination,
     canNavigateBack: Boolean,
     navigateUp: () -> Unit,
-    navigateToAbout: () -> Unit,
-    navigateToAddMeeting: () -> Unit
+        navigateToAbout: () -> Unit,
+    navigateToAddMeeting: () -> Unit,
+    email: String = "",
+    name: String = "",
+    showMeetingMenu: Boolean = true
 ) {
     TopAppBar(
-        title = { Text(stringResource(currentScreen.label)) },
+        title = {
+            Column {
+                Text(stringResource(currentScreen.label))
+                if (name.isNotEmpty()) Text(name)
+                if (email.isNotEmpty()) Text(email)
+            }
+        },
         colors = TopAppBarDefaults.topAppBarColors(
             containerColor = Color.Black,
             titleContentColor = Color.White,
@@ -46,7 +56,9 @@ fun TopAppBarProvider(
                 }
             }
         },
-        actions = { AppDropdownMenu(navigateToAbout, navigateToAddMeeting) }
+          actions = {
+            if (showMeetingMenu) AppDropdownMenu(navigateToAbout, navigateToAddMeeting)
+        }
     )
 }
 
