@@ -1,5 +1,6 @@
 package org.ianus.revmeet.navigation
 
+import android.net.Uri
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
@@ -9,6 +10,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import org.ianus.revmeet.ui.screens.AddMeet
 import org.ianus.revmeet.ui.screens.ScreenAbout
+import org.ianus.revmeet.ui.screens.ScreenAllMeetings
 import org.ianus.revmeet.ui.screens.ScreenMeetingList
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -28,7 +30,6 @@ fun NavHostProvider(
     startDestination: AppDestination = Meetings,
     paddingValues: PaddingValues,
 ) {
-    val addMeetingViewModel: AddMeetingViewModel = hiltViewModel()
     NavHost(
         navController = navController,
         startDestination = startDestination.route,
@@ -39,6 +40,8 @@ fun NavHostProvider(
             val savedMeetings by viewModel.meetings.collectAsState()
             ScreenMeetingList(
                 meetings = savedMeetings,
+                loadFailed = viewModel.loadFailed,
+                deleteFailed = viewModel.deleteFailed,
                 onDeleteMeeting = viewModel::deleteMeeting,
                 onOpenMeeting = { meetingId ->
                     navController.navigateToMeetingDetails(meetingId)
@@ -46,8 +49,17 @@ fun NavHostProvider(
             )
         }
 
+        composable(AllMeetings.route) {
+            ScreenAllMeetings()
+        }
+
         composable(AddMeeting.route) {
-            AddMeet(onAddMeeting = addMeetingViewModel::addMeeting)
+            val viewModel: AddMeetingViewModel = hiltViewModel()
+            AddMeet(
+                onAddMeeting = viewModel::addMeeting,
+                isSaving = viewModel.isSaving,
+                saveFailed = viewModel.saveFailed
+            )
 
         }
                 composable(About.route) { ScreenAbout() }
@@ -84,6 +96,6 @@ fun NavHostProvider(
         }
     }
 }
-private fun NavHostController.navigateToMeetingDetails(meetingId: Long) {
-    navigate("meeting_details/$meetingId")
+private fun NavHostController.navigateToMeetingDetails(meetingId: String) {
+    navigate("meeting_details/${Uri.encode(meetingId)}")
 }

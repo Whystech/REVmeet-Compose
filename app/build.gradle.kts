@@ -43,6 +43,7 @@ android {
 dependencies {
     implementation(libs.androidx.material3)
     implementation(libs.firebase.auth)
+    implementation(libs.firebase.firestore)
     implementation(libs.androidx.compose.icons.extended)
     implementation(libs.timber)
     implementation(platform(libs.androidx.compose.bom))

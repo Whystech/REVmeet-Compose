@@ -31,7 +31,7 @@ fun ScreenMeetingDetails(
     modifier: Modifier = Modifier,
     viewModel: MeetingDetailsViewModel = hiltViewModel()
 ) {
-    val meeting = viewModel.meeting.value
+    val meeting = viewModel.meeting
 
     Column(
         modifier = modifier
@@ -41,25 +41,32 @@ fun ScreenMeetingDetails(
     ) {
         MeetingDetailsText()
 
-        if (meeting == null) {
+        if (viewModel.loadFailed) {
+            Text(
+                text = stringResource(R.string.meeting_load_error),
+                color = MaterialTheme.colorScheme.error
+            )
+        } else if (viewModel.isLoading) {
             Text(text = stringResource(R.string.loading_meeting))
+        } else if (meeting == null) {
+            Text(text = stringResource(R.string.meeting_not_found))
         } else {
-            var title by rememberSaveable(meeting.id) {
+            var title by rememberSaveable(viewModel.documentId) {
                 mutableStateOf(meeting.title)
             }
-            var description by rememberSaveable(meeting.id) {
+            var description by rememberSaveable(viewModel.documentId) {
                 mutableStateOf(meeting.description)
             }
-            var typeOfMeet by rememberSaveable(meeting.id) {
+            var typeOfMeet by rememberSaveable(viewModel.documentId) {
                 mutableStateOf(meeting.typeOfMeet)
             }
-            var typeOfLocation by rememberSaveable(meeting.id) {
+            var typeOfLocation by rememberSaveable(viewModel.documentId) {
                 mutableStateOf(meeting.typeOfLocation)
             }
-            var maxNumberOfParticipants by rememberSaveable(meeting.id) {
+            var maxNumberOfParticipants by rememberSaveable(viewModel.documentId) {
                 mutableStateOf(meeting.maxNumberOfParticipants)
             }
-            var startsAt by rememberSaveable(meeting.id) {
+            var startsAt by rememberSaveable(viewModel.documentId) {
                 mutableStateOf(meeting.startsAt)
             }
             val titleIsValid = title.isNotEmpty()
@@ -122,8 +129,14 @@ fun ScreenMeetingDetails(
                 startsAt = startsAt,
                 onStartTimeChange = { startsAt = it }
             )
+            if (viewModel.saveFailed) {
+                Text(
+                    text = stringResource(R.string.meeting_save_error),
+                    color = MaterialTheme.colorScheme.error
+                )
+            }
             Button(
-                enabled = hasChanges && titleIsValid && descriptionIsValid,
+                enabled = !viewModel.isSaving && hasChanges && titleIsValid && descriptionIsValid,
                 onClick = {
                     viewModel.updateMeeting(
                         meeting.copy(

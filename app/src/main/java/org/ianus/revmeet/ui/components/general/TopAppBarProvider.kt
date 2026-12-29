@@ -56,40 +56,18 @@ fun TopAppBarProvider(
         navigationIcon = {
             if (canNavigateBack) {
                 IconButton(onClick = navigateUp) {
-                    Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.navigate_back))
+                    Icon(
+                        Icons.AutoMirrored.Filled.ArrowBack,
+                        stringResource(R.string.navigate_back)
+                    )
                 }
             }
-        },
-          actions = {
-            if (showMeetingMenu) AppDropdownMenu(navigateToAbout, navigateToAddMeeting)
-        }
-    )
-}
+        })}
+//, Removed as no longer used
+          //actions = {
+            //if (showMeetingMenu) AppDropdownMenu(navigateToAbout, navigateToAddMeeting)
+        //}
+    //)
+//}
 
-@Composable
-fun AppDropdownMenu(navigateToAbout: () -> Unit, navigateToAddMeeting: () -> Unit) {
-    var expanded by remember { mutableStateOf(false) }
-    Box {
-        IconButton(onClick = { expanded = true }) {
-            Icon(Icons.Filled.MoreVert, contentDescription = stringResource(R.string.more_options))
-        }
-        DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-            DropdownMenuItem(
-                text = { Text(stringResource(R.string.menu_about)) },
-                onClick = {
-                    expanded = false
-                    navigateToAbout()
-                }
-            )
-            DropdownMenuItem(
-                text = { Text(stringResource(R.string.menu_add_meeting)) },
-                onClick = {
-                    expanded = false
-                    navigateToAddMeeting()
 
-                }
-            )
-        }
-
-    }
-}

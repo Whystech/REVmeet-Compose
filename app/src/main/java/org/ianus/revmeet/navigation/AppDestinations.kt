@@ -12,6 +12,7 @@ import androidx.navigation.NavType
 import androidx.navigation.navArgument
 import androidx.compose.material.icons.automirrored.filled.Login
 import androidx.compose.material.icons.filled.AccountCircle
+import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Person
 
@@ -25,6 +26,12 @@ object Meetings : AppDestination {
     override val route = "meetings"
     override val label = R.string.nav_meetings
     override val icon = Icons.AutoMirrored.Filled.List
+}
+
+object AllMeetings : AppDestination {
+    override val route = "all_meetings"
+    override val label = R.string.nav_all_meetings
+    override val icon = Icons.Filled.Groups
 }
 
 object AddMeeting : AppDestination {
@@ -45,7 +52,7 @@ object MeetingDetails : AppDestination {
     const val idArg = "id"
     override val route = "meeting_details/{$idArg}"
     val arguments = listOf(
-        navArgument(idArg) { type = NavType.LongType }
+        navArgument(idArg) { type = NavType.StringType }
     )
 }
 
@@ -73,7 +80,7 @@ object Register : AppDestination {
     override val icon = Icons.Filled.AccountCircle
 }
 
-val bottomAppBarDestinations = listOf(AddMeeting, Meetings, About, Profile)
+val bottomAppBarDestinations = listOf(AddMeeting, Meetings, AllMeetings, About, Profile)
 val userSignedOutDestinations = listOf(Login, Register)
 val allDestinations: List<AppDestination> =
-    listOf(Meetings, AddMeeting, About, MeetingDetails, Home, Profile, Login, Register)
+    listOf(Meetings, AllMeetings, AddMeeting, About, MeetingDetails, Home, Profile, Login, Register)

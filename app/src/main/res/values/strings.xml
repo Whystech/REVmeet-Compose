@@ -7,7 +7,14 @@
     <string name="app_name">REVmeet</string>
     <string name="open_add_meeting">Add meeting</string>
     <string name="open_meeting_list">View meetings</string>
-    <string name="nav_meetings">Meetings</string>
+    <string name="nav_meetings">My Meetings</string>
+    <string name="nav_all_meetings">All Meetings</string>
+    <string name="all_meetings_empty">No meetings yet.</string>
+    <string name="all_meetings_load_error">Could not load meetings.</string>
+    <string name="meeting_load_error">Could not load the meeting.</string>
+    <string name="meeting_not_found">Meeting not found.</string>
+    <string name="meeting_save_error">Could not save the meeting.</string>
+    <string name="meeting_delete_error">Could not delete the meeting.</string>
     <string name="nav_add_meeting">Add meeting</string>
     <string name="nav_about">About</string>
     <string name="menu_about">About REVmeet</string>

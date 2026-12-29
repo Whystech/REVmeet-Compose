@@ -49,7 +49,9 @@ import org.ianus.revmeet.ui.components.revmeet.ParticipantLimitSlider
 @Composable
 fun AddMeet(
     modifier: Modifier = Modifier,
-    onAddMeeting: (String, String, String, String, Int, Long) -> Unit
+    onAddMeeting: (String, String, String, String, Int, Long) -> Unit,
+    isSaving: Boolean = false,
+    saveFailed: Boolean = false
 ) {
     var title by remember { mutableStateOf("") }
     var description by remember { mutableStateOf ("")}
@@ -162,7 +164,14 @@ fun AddMeet(
             )
         }
 
+        if (saveFailed) {
+            Text(
+                text = stringResource(R.string.meeting_save_error),
+                color = MaterialTheme.colorScheme.error
+            )
+        }
         Button(
+            enabled = !isSaving,
             onClick = {
                 if (title.isEmpty())  {
                     showTitleError = true

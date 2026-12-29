@@ -8,7 +8,7 @@ internal val LightColorScheme = lightColorScheme(
     primary = Color(0xFF00F7FF),
     onPrimary = Color.White,
     primaryContainer = Color(0xFFF2F6F6),
-    onPrimaryContainer = Color(0xFF02E8F1),
+    onPrimaryContainer = Color(0xFFFFFFFF),
     secondary = Color(0xFF527500),
     onSecondary = Color.White,
     secondaryContainer = Color(0xFFDFF2BA),
@@ -38,14 +38,14 @@ internal val LightColorScheme = lightColorScheme(
 )
 
 internal val DarkColorScheme = darkColorScheme(
-    primary = Color(0xFF2C0062),
-    onPrimary = Color(0xFF04EBF5),
+    primary = Color(0xFF5600B4),
+    onPrimary = Color(0xFFFFFFFF),
     primaryContainer = Color(0xFF00575A),
     onPrimaryContainer = Color(0xFFC4F4F4),
     secondary = Color(0xFFC1F36B),
     onSecondary = Color(0xFF293900),
-    secondaryContainer = Color(0xFF3D5500),
-    onSecondaryContainer = Color(0xFFDEF99D),
+    secondaryContainer = Color(0xFF09FF00),
+    onSecondaryContainer = Color(0xFF000000),
     tertiary = Color(0xFFFFB68D),
     onTertiary = Color(0xFF4D1D00),
     tertiaryContainer = Color(0xFF6B2B00),

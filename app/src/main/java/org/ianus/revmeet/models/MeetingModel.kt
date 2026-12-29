@@ -17,6 +17,7 @@ var typeOfMeet: String = "" ,
 var lat : Double = 0.0,
 var lng: Double = 0.0,
 @ColumnInfo(defaultValue = "''")
+///Leftover from Room - leaving it as it might be useful
 var email: String = "")
 
 
